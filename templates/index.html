@@ -1,0 +1,63 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Student Assignment Tracker</title>
+    <style>
+        body {
+            font-family: Arial;
+            margin: 40px;
+            background: #f2f2f2;
+        }
+        .container {
+            background: white;
+            padding: 25px;
+            border-radius: 10px;
+        }
+        input, select, button {
+            padding: 10px;
+            margin: 5px;
+        }
+        li {
+            margin: 15px;
+        }
+    </style>
+</head>
+<body>
+<div class="container">
+    <h1>Student Assignment Tracker</h1>
+
+    <h3>Add Assignment</h3>
+
+    <form action="/add" method="POST">
+        <input type="text" name="title"
+               placeholder="Enter assignment name" required>
+        <button type="submit">Add Assignment</button>
+    </form>
+
+    <h3>Assignment List</h3>
+
+    <ul>
+        {% for assignment in assignments %}
+        <li>
+            <b>{{ assignment.title }}</b>
+            - {{ assignment.status }}
+
+            <form action="/update/{{ assignment.id }}"
+                  method="POST">
+                <select name="status">
+                    <option>Pending</option>
+                    <option>In Progress</option>
+                    <option>Completed</option>
+                </select>
+
+                <button type="submit">Update</button>
+            </form>
+        </li>
+        {% else %}
+        <p>No assignments added yet.</p>
+        {% endfor %}
+    </ul>
+</div>
+</body>
+</html>
